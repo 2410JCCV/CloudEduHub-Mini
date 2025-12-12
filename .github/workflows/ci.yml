@@ -1,0 +1,20 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Install frontend deps (none)
+        run: echo 'No frontend npm for static GUI'
+      - name: Install API deps
+        working-directory: ./azure_functions
+        run: npm install
+      - name: Run lint (placeholder)
+        run: echo 'Add linters if desired'
+      - name: Run unit tests (placeholder)
+        run: echo 'Add tests and run here'

@@ -1,0 +1,41 @@
+{
+  "tasks": [
+    {
+      "text": "task-from-cli-421774527",
+      "id": "mj0pasvt"
+    },
+    {
+      "text": "tarea-de-prueba",
+      "id": "mj0pcsgr"
+    },
+    {
+      "text": "h",
+      "done": false,
+      "id": "mj0q79ll"
+    },
+    {
+      "text": "tarea",
+      "done": false,
+      "id": "mj0riy5j",
+      "owner": "demo"
+    },
+    {
+      "text": "armd",
+      "done": false,
+      "id": "mj0sjb5v",
+      "owner": "demo"
+    },
+    {
+      "text": "j",
+      "done": false,
+      "id": "mj0wcprc",
+      "owner": "demo"
+    },
+    {
+      "text": "s",
+      "done": false,
+      "id": "mj21fdbw",
+      "owner": "demo"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+# Local Settings for Azure Functions
+
+* **bin**
+* **obj**
+* **venv**
+* **local.settings.json**
+* *.pyc
+* .funcignore
+*.db
+*.sqlite

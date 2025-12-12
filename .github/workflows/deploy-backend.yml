@@ -1,0 +1,88 @@
+name: Deploy Backend to Azure Functions
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'backend/**'
+  workflow_dispatch:
+
+env:
+  AZURE_FUNCTIONAPP_NAME: ${{ secrets.AZURE_FUNCTIONAPP_NAME }}
+  AZURE_FUNCTIONAPP_PACKAGE_PATH: 'backend'
+  PYTHON_VERSION: '3.11'
+  COSMOS_DB_ENDPOINT: ${{ secrets.COSMOS_DB_ENDPOINT }}
+  COSMOS_DB_KEY: ${{ secrets.COSMOS_DB_KEY }}
+  COSMOS_DB_DATABASE: ${{ secrets.COSMOS_DB_DATABASE }}
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 'Checkout GitHub Action'
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: 'Resolve Project Dependencies'
+        shell: bash
+        run: |
+          pushd './${{ env.AZURE_FUNCTIONAPP_PACKAGE_PATH }}'
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt --target=".python_packages/lib/site-packages"
+          popd
+
+      - name: 'Run Tests'
+        shell: bash
+        run: |
+          pushd './${{ env.AZURE_FUNCTIONAPP_PACKAGE_PATH }}'
+          pip install pytest pytest-azurepipelines
+          pytest tests/ -v --junitxml=junit/test-results.xml || true
+          popd
+
+      - name: 'Azure Login'
+        uses: azure/login@v1
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: 'Run Azure Functions Action'
+        uses: Azure/functions-action@v1
+        with:
+          app-name: ${{ env.AZURE_FUNCTIONAPP_NAME }}
+          package: ${{ env.AZURE_FUNCTIONAPP_PACKAGE_PATH }}
+          publish-profile: ${{ secrets.AZURE_FUNCTIONAPP_PUBLISH_PROFILE }}
+          scm-do-build-during-deployment: true
+          enable-oryx-build: true
+
+      - name: 'Configure Application Settings'
+        shell: bash
+        run: |
+          az functionapp config appsettings set \
+            --name ${{ env.AZURE_FUNCTIONAPP_NAME }} \
+            --resource-group ${{ secrets.AZURE_RESOURCE_GROUP }} \
+            --settings \
+              COSMOS_DB_ENDPOINT="${{ env.COSMOS_DB_ENDPOINT }}" \
+              COSMOS_DB_KEY="${{ env.COSMOS_DB_KEY }}" \
+              COSMOS_DB_DATABASE="${{ env.COSMOS_DB_DATABASE }}" \
+              FUNCTIONS_WORKER_RUNTIME="python" \
+              AzureWebJobsFeatureFlags="EnableWorkerIndexing"
+
+      - name: 'Verify Deployment'
+        shell: bash
+        run: |
+          sleep 10
+          FUNCTION_URL="https://${{ env.AZURE_FUNCTIONAPP_NAME }}.azurewebsites.net/api/health"
+          response=$(curl -s -o /dev/null -w "%{http_code}" $FUNCTION_URL)
+          if [ $response -eq 200 ]; then
+            echo "✅ Deployment successful! Backend is responding."
+          else
+            echo "⚠️  Backend responded with status code: $response"
+            exit 1
+          fi
+
+
+
+

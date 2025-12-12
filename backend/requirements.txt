@@ -1,0 +1,10 @@
+azure-functions
+azure-identity
+azure-cosmos
+azure-storage-blob
+python-dotenv
+PyJWT
+cryptography
+# Application Insights (opcional)
+# opencensus-ext-azure
+# opencensus-ext-logging

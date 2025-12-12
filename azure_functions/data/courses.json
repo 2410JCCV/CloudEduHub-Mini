@@ -1,0 +1,22 @@
+[
+  {
+    "id": "course_1765494763844",
+    "name": "Curso de Prueba",
+    "description": "Descripción de prueba",
+    "instructor": "Instructor Test",
+    "duration": "10 horas",
+    "level": "beginner",
+    "createdAt": "2025-12-11T23:12:43.844Z",
+    "updatedAt": "2025-12-11T23:12:43.844Z"
+  },
+  {
+    "id": "course_1765494946166",
+    "name": "rwq",
+    "description": "asass",
+    "instructor": "assas",
+    "duration": "45",
+    "level": "beginner",
+    "createdAt": "2025-12-11T23:15:46.166Z",
+    "updatedAt": "2025-12-11T23:15:46.166Z"
+  }
+]

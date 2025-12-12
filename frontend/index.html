@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CloudEduHub — Interfaz</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <h1 class="brand"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="8" r="3" fill="#2b6df6"/><rect x="4" y="13" width="16" height="6" rx="2" fill="#94c6ff"/></svg><span>CloudEduHub</span></h1>
+      <nav class="nav">
+        <a href="#home">🏠 Dashboard</a>
+        <a href="#courses">📚 Cursos</a>
+        <a href="#tasks">✅ Tareas</a>
+        <a href="#demo">🎯 Demo</a>
+      </nav>
+      <div class="actions" id="topActions"></div>
+    </div>
+  </header>
+
+  <main class="container" id="home">
+    <section class="hero">
+      <div>
+        <h2>Plataforma educativa ligera</h2>
+        <p>Interfaz moderna y elegante, optimizada para Windows. Gestiona tus tareas y cursos de forma intuitiva.</p>
+        <div class="hero-actions">
+          <button id="openDemo" class="btn primary">
+            <span>✨ Abrir demo</span>
+          </button>
+          <button id="openHelp" class="btn">
+            <span>📖 Cómo usar</span>
+          </button>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <!-- Enhanced SVG illustration with animation -->
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Icono">
+          <defs>
+            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#2b6df6;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+            </linearGradient>
+          </defs>
+          <rect x="4" y="10" width="56" height="36" rx="6" fill="url(#grad1)" opacity="0.2">
+            <animate attributeName="opacity" values="0.2;0.3;0.2" dur="3s" repeatCount="indefinite"/>
+          </rect>
+          <path d="M16 28h32" stroke="#2b6df6" stroke-width="2" stroke-linecap="round">
+            <animate attributeName="stroke-dasharray" values="0,48;48,0" dur="2s" repeatCount="indefinite"/>
+          </path>
+          <circle cx="22" cy="22" r="4" fill="#2b6df6">
+            <animate attributeName="cy" values="22;18;22" dur="2s" repeatCount="indefinite"/>
+          </circle>
+          <path d="M10 46h44" stroke="#94c6ff" stroke-width="2" stroke-linecap="round">
+            <animate attributeName="stroke-dasharray" values="0,44;44,0" dur="2.5s" repeatCount="indefinite"/>
+          </path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Dashboard Stats -->
+    <section id="dashboard-stats" class="card" style="display:none">
+      <h3 class="title">📊 Estadísticas</h3>
+      <div id="statsGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:20px">
+        <div class="stat-card">
+          <div class="stat-icon">✅</div>
+          <div class="stat-value" id="statTasks">0</div>
+          <div class="stat-label">Tareas Totales</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🎯</div>
+          <div class="stat-value" id="statCompleted">0</div>
+          <div class="stat-label">Completadas</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📚</div>
+          <div class="stat-value" id="statCourses">0</div>
+          <div class="stat-label">Cursos Disponibles</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" id="statDbIcon">🔴</div>
+          <div class="stat-value" id="statDbStatus">Offline</div>
+          <div class="stat-label">Base de Datos</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+        <h3 class="title" style="margin:0">📚 Cursos Disponibles</h3>
+        <button id="addCourseBtn" class="btn primary small">➕ Nuevo Curso</button>
+      </div>
+      <div id="coursesList" class="courses-grid"></div>
+    </section>
+
+    <!-- Tasks Section (moved from inline) -->
+    <section id="tasks" class="card">
+      <h3 class="title">✅ Mis Tareas</h3>
+      <div id="tasksList"></div>
+      <div style="margin-top:20px;display:flex;gap:12px;align-items:center">
+        <input id="taskText" placeholder="✏️ Escribe una nueva tarea..." class="form-input" style="flex:1;padding:14px 16px;border-radius:12px;border:2px solid #e5e7eb;font-size:15px;transition:all 0.3s ease">
+        <button id="addTask" class="btn primary">➕ Agregar</button>
+        <button id="syncTeams" class="btn small">🔄 Sync</button>
+      </div>
+    </section>
+
+    <section id="demo" class="card">
+      <h3 class="title">🎯 Demo interactiva</h3>
+      <p>Completa el formulario y verás la respuesta renderizada con animaciones suaves.</p>
+      <form id="demoForm" class="form">
+        <label>Nombre
+          <input type="text" id="name" placeholder="Tu nombre" required>
+        </label>
+        <label>Curso preferido
+          <select id="course">
+            <option>Matemáticas</option>
+            <option>Programación</option>
+            <option>Diseño</option>
+          </select>
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Enviar</button>
+          <button type="button" id="clear" class="btn">Limpiar</button>
+        </div>
+      </form>
+      <div id="result" class="result" aria-live="polite"></div>
+    </section>
+
+    <section id="contact" class="card small">
+      <h3 class="title">💬 Contacto</h3>
+      <p>Esta es una interfaz local creada para demostración. No requiere instalación.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">CloudEduHub — Interfaz local • Hecho para Windows</div>
+  </footer>
+
+  <div id="toast" class="toast" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Login modal -->
+  <div id="loginModal" class="modal" aria-hidden="true">
+    <div class="modal-dialog">
+      <header class="modal-header">
+        <h3>Iniciar sesión</h3>
+        <button class="modal-close" id="modalClose">✕</button>
+      </header>
+      <div class="modal-body">
+        <label>Usuario
+          <input id="modalUser" type="text" placeholder="demo" />
+        </label>
+        <label>Contraseña
+          <input id="modalPass" type="password" placeholder="demo" />
+        </label>
+      </div>
+      <footer class="modal-footer">
+        <button id="modalLogin" class="btn primary">Entrar</button>
+        <button id="modalCancel" class="btn">Cancelar</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Add Course Modal -->
+  <div id="courseModal" class="modal" aria-hidden="true">
+    <div class="modal-dialog">
+      <header class="modal-header">
+        <h3>➕ Nuevo Curso</h3>
+        <button class="modal-close" id="courseModalClose">✕</button>
+      </header>
+      <div class="modal-body">
+        <label>Nombre del Curso
+          <input id="courseName" type="text" placeholder="Ej: Programación Python" required />
+        </label>
+        <label>Descripción
+          <textarea id="courseDescription" placeholder="Describe el curso..." rows="3" style="width:100%;padding:14px 16px;border-radius:12px;border:2px solid #e5e7eb;font-size:15px;font-family:inherit;resize:vertical"></textarea>
+        </label>
+        <label>Instructor
+          <input id="courseInstructor" type="text" placeholder="Nombre del instructor" />
+        </label>
+        <label>Duración
+          <input id="courseDuration" type="text" placeholder="Ej: 40 horas" />
+        </label>
+        <label>Nivel
+          <select id="courseLevel" style="width:100%;padding:14px 16px;border-radius:12px;border:2px solid #e5e7eb;font-size:15px">
+            <option value="beginner">Principiante</option>
+            <option value="intermediate">Intermedio</option>
+            <option value="advanced">Avanzado</option>
+          </select>
+        </label>
+      </div>
+      <footer class="modal-footer">
+        <button id="courseSave" class="btn primary">💾 Guardar</button>
+        <button id="courseCancel" class="btn">Cancelar</button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
